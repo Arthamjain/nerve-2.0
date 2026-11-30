@@ -94,7 +94,7 @@ async function goalFor(db: Db, goal: string, date: string): Promise<number | nul
   return r.length ? r[0].target : null;
 }
 
-export async function buildInput(db: Db, date: string, history: History, now: number, nowOff: number): Promise<DayInput> {
+export async function buildInput(db: Db, date: string, history: History, now: number, nowOff: number, observedMax?: number | null): Promise<DayInput> {
   const profile = await getProfile(db);
   const off = await dayOffset(db, date, nowOff);
   const dayStart = Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10)) - off * MIN_MS;
@@ -140,7 +140,7 @@ export async function buildInput(db: Db, date: string, history: History, now: nu
     'SELECT id, start_utc AS s, end_utc AS e, offset_min AS o, type, type_user AS tu, title, effort, source, metres, kcal FROM workout WHERE date = ? AND deleted_utc IS NULL ORDER BY start_utc', [date]);
   const workouts: WorkoutIn[] = wk.map((w) => ({ id: w.id, start: w.s, end: w.e, off: w.o, type: w.tu ?? w.type, title: w.title, effort: w.effort, source: w.source, metres: w.metres, kcal: w.kcal }));
 
-  const obs = await db.all<{ m: number | null }>('SELECT MAX(mean) AS m FROM hr_minute WHERE minute_utc >= ?', [dayStart - 180 * 86_400_000]);
+  const obs = observedMax !== undefined ? [{ m: observedMax }] : await db.all<{ m: number | null }>('SELECT MAX(mean) AS m FROM hr_minute WHERE minute_utc >= ?', [dayStart - 180 * 86_400_000]);
   const paused = (await db.all('SELECT 1 FROM goal_pause WHERE date = ?', [date])).length > 0;
   const br = await db.all<{ m: number | null }>('SELECT SUM(minutes) AS m FROM breathe_session WHERE date = ?', [date]);
 
@@ -190,11 +190,16 @@ export interface RecomputeOptions { now: number; nowOff: number; onDay?: (s: Day
 export async function recompute(db: Db, from: string, to: string, opts: RecomputeOptions): Promise<DaySummary[]> {
   const carries = await loadCarries(db, from);
   const out: DaySummary[] = [];
+  // the highest minute in the 180 days before the range, read once (E-02); each date adds its own
+  const fromMs = Date.UTC(+from.slice(0, 4), +from.slice(5, 7) - 1, +from.slice(8, 10));
+  let observed = (await db.all<{ m: number | null }>('SELECT MAX(mean) AS m FROM hr_minute WHERE minute_utc >= ? AND minute_utc < ?', [fromMs - 180 * 86_400_000, fromMs]))[0]?.m ?? null;
   for (const date of dateRange(from, to)) {
     const history = historyFrom(carries, date);
     let s: DaySummary;
     try {
-      s = computeDay(await buildInput(db, date, history, opts.now, opts.nowOff));
+      const dayMax = (await db.all<{ m: number | null }>('SELECT MAX(mean) AS m FROM hr_minute WHERE date = ?', [date]))[0]?.m ?? null;
+      if (dayMax !== null) observed = observed === null ? dayMax : Math.max(observed, dayMax);
+      s = computeDay(await buildInput(db, date, history, opts.now, opts.nowOff, observed));
     } catch (e) {
       console.warn('engine_error', date, e);
       continue;
