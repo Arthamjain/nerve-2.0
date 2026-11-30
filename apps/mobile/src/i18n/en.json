@@ -342,7 +342,8 @@
     "vitals": "Vitals",
     "stress": "Stress and Breathe",
     "fitness": "Cardio fitness",
-    "energy": "Energy"
+    "energy": "Energy",
+    "vitality": "Vitality Age"
   },
   "vitals": {
     "title": "Vitals",
@@ -751,5 +752,30 @@
   "undo": {
     "removed": "Removed.",
     "action": "Undo"
+  },
+  "vitality": {
+    "title": "Vitality Age",
+    "caveat": "A population average turned into a motivating number. It does not predict your own lifespan.",
+    "noage": "Add your birth year in Settings to see Vitality Age.",
+    "setage": "Open Settings",
+    "young": "Vitality Age is for adults 18 and over.",
+    "needdays": "Vitality Age needs 90 days of data. You have {n} of {m}.",
+    "younger": "{x} years younger than your age, {age}.",
+    "older": "{x} years older than your age, {age}.",
+    "pace": "Change in the last 30 days: {x} years.",
+    "pace.none": "Pace appears after 30 more days.",
+    "inputs": "What goes in, 6-month average",
+    "ref": "{x}, reference {ref}",
+    "years": "{x} y",
+    "in.vo2": "Cardio fitness (VO2 max)",
+    "in.rhr": "Resting heart rate",
+    "in.sleep": "Sleep per night",
+    "move": "What moves it",
+    "habit.vo2": "Fitness: two sessions a week that make you breathe hard raise VO2 max over months.",
+    "habit.rhr": "Resting heart rate: regular easy cardio and steady sleep bring it down.",
+    "habit.sleep": "Sleep: 7 to 9 hours a night counts as the reference.",
+    "sources": "Sources: Kodama 2009 (fitness), Zhang 2016 (resting heart rate), Cappuccio 2010 (sleep). Half of each effect is counted, capped at 12 years.",
+    "inyears": "in years",
+    "short": "Your body's age from fitness, heart and sleep"
   }
 }

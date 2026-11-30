@@ -365,3 +365,28 @@ export function zoneByMethod(hr: number, method: 'reserve' | 'max' | 'threshold'
 }
 
 export { median, spread };
+
+// ---- Vitality Age inputs (7.11). References are DECISIONS logged in docs/DEVIATIONS.md ----
+export type VitalityKey = 'vo2' | 'rhr' | 'sleep';
+export interface VitalityPart { key: VitalityKey; value: number; reference: number; hr: number; years: number }
+/** VO2 reference for age and sex: the middle of the usual adult range, falling 0.3 per year after 20. */
+export const vo2Reference = (age: number, sex: Sex) => rhu1((sex === 'female' ? 40 : sex === 'male' ? 47 : 43.5) - 0.3 * Math.max(0, age - 20));
+export function vitalityParts(age: number, sex: Sex, avg: { vo2: number | null; rhr: number | null; sleepMin: number | null }): { age: number; parts: VitalityPart[] } | null {
+  const parts: VitalityPart[] = [];
+  const years = (hr: number) => Math.log(hr) / K.GOMPERTZ;
+  if (avg.vo2 !== null) {
+    const ref = vo2Reference(age, sex);
+    const hr = Math.pow(0.87, (avg.vo2 - ref) / 3.5);
+    parts.push({ key: 'vo2', value: avg.vo2, reference: ref, hr, years: years(hr) });
+  }
+  if (avg.rhr !== null) {
+    const hr = Math.pow(1.09, (avg.rhr - 60) / 10);
+    parts.push({ key: 'rhr', value: avg.rhr, reference: 60, hr, years: years(hr) });
+  }
+  if (avg.sleepMin !== null) {
+    const hr = avg.sleepMin < 420 ? 1.12 : avg.sleepMin > 540 ? 1.3 : 1;
+    parts.push({ key: 'sleep', value: avg.sleepMin, reference: 480, hr, years: years(hr) });
+  }
+  if (!parts.length) return null;
+  return { age: vitality(age, parts.map((p) => p.hr)), parts };
+}

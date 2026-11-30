@@ -63,6 +63,7 @@ function Shell() {
           <Stack.Screen name="body/vitals" />
           <Stack.Screen name="body/stress" />
           <Stack.Screen name="body/energy" />
+          <Stack.Screen name="body/vitality" />
           <Stack.Screen name="body/fitness" />
           <Stack.Screen name="move/load" />
           <Stack.Screen name="move/goals" />

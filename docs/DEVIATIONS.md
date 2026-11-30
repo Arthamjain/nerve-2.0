@@ -18,3 +18,4 @@ One line per decision made under `spec/00_START.md` section 4: date, task, what 
 
 - B8: Swap moves to the next largest gap; there is no separate confirmation screen for Accept, since tapping the circle marks the action done.
 - 30 Nov 2026, owner request: Today gains a fourth header size, "Scores", now the default: Readiness, Load and Sleep as three open 270° gauges in one row, each opening its detail (the reference apps' score-first layout, SPEC 2.3 rule 1). Own art: open arcs, never closed concentric rings (SPEC 3.3). Full, Compact and Bar stay in Edit Today.
+- 30 Nov 2026, T-072 Vitality Age: SPEC 7.11 gives effect sizes but no reference values. References chosen: VO2 max 47 (men), 40 (women), 43.5 (unset) at age 20, minus 0.3 a year after; resting heart rate 60 bpm; sleep 7 to 9 h (below 7 h HR 1.12, above 9 h HR 1.30). The four "fit in Phase 5" inputs are left out until fitted. Pace compares with the same reading 30 days earlier.
