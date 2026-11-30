@@ -99,10 +99,6 @@ jobs:
           ls -la app/build/outputs/apk/release
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/Nerve-2.0.apk"
           ccache -s || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nerve-2-android
-          path: Nerve-2.0.apk
       - name: Attach the APK to a release
         env:
           GH_TOKEN: ${{ github.token }}

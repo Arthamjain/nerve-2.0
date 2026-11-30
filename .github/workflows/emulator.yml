@@ -41,6 +41,7 @@ jobs:
           echo '--- js errors ---'; head -40 qa-out/js-errors.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: emulator-report
           path: |
