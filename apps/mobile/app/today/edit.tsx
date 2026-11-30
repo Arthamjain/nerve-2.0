@@ -44,7 +44,7 @@ export default function EditToday() {
   return (
     <Screen header={header} tabs={false}>
       <SectionLabel>{t('edit.dialsize')}</SectionLabel>
-      <Segmented label={t('edit.dialsize')} value={l.dial} onChange={(k) => save({ ...l, dial: k })} options={[{ key: 'full', label: t('edit.full') }, { key: 'compact', label: t('edit.compact') }, { key: 'bar', label: t('edit.bar') }]} />
+      <Segmented label={t('edit.dialsize')} value={l.dial} onChange={(k) => save({ ...l, dial: k })} options={[{ key: 'scores', label: t('edit.scores') }, { key: 'full', label: t('edit.full') }, { key: 'compact', label: t('edit.compact') }, { key: 'bar', label: t('edit.bar') }]} />
       <SectionLabel>{t('edit.onyour')}</SectionLabel>
       <Card style={{ paddingVertical: S[1] }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 58, gap: S[1] }}>

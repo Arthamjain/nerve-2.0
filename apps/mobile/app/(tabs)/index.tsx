@@ -190,8 +190,8 @@ export default function Today() {
           </BlockBoundary>
           {s.state === 'notworn' ? <T role="body" color="text.mid" center>{t('state.notworn')}</T> : (
             <View style={{ paddingTop: S[2] }}>
-              <T role="body" color="text.mid" center={layout.dial === 'full'}>{t(guide.key, guide.values as Record<string, string | number>)}</T>
-              {s.readiness.confidence === 'provisional' && s.readiness.value !== null ? <T role="label" color="text.low" center={layout.dial === 'full'}>{t('state.provisional')}</T> : null}
+              <T role="body" color="text.mid" center={layout.dial === 'full' || layout.dial === 'scores'}>{t(guide.key, guide.values as Record<string, string | number>)}</T>
+              {s.readiness.confidence === 'provisional' && s.readiness.value !== null ? <T role="label" color="text.low" center={layout.dial === 'full' || layout.dial === 'scores'}>{t('state.provisional')}</T> : null}
             </View>
           )}
           {layout.blocks.map((b) => {

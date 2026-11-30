@@ -17,3 +17,4 @@ One line per decision made under `spec/00_START.md` section 4: date, task, what 
 ## Flow gaps
 
 - B8: Swap moves to the next largest gap; there is no separate confirmation screen for Accept, since tapping the circle marks the action done.
+- 30 Nov 2026, owner request: Today gains a fourth header size, "Scores", now the default: Readiness, Load and Sleep as three open 270° gauges in one row, each opening its detail (the reference apps' score-first layout, SPEC 2.3 rule 1). Own art: open arcs, never closed concentric rings (SPEC 3.3). Full, Compact and Bar stay in Edit Today.

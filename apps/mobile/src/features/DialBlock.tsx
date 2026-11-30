@@ -3,12 +3,13 @@
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import type { DaySummary } from '@nerve/engine';
-import { dial as D, layout as L, space as S, stroke, typeRoles } from '@nerve/tokens';
+import { dial as D, layout as L, motion as M, space as S, stroke, typeRoles } from '@nerve/tokens';
 import { useTheme } from '../theme';
 import { t } from '../i18n';
 import * as F from '../format';
 import { T } from '../components/ui';
 import { HorizonDial, bandColor, dialGeometry } from '../canvas/HorizonDial';
+import { ScoreGauge } from '../canvas/ScoreGauge';
 import { tap } from '../haptics';
 
 type Motion = 'full' | 'reduced' | 'none';
@@ -32,7 +33,7 @@ function bandLine(s: DaySummary): string {
   return t(`band.${s.readiness.band}.title`);
 }
 
-export function DialBlock({ s, size, quiet, motion, playKey }: { s: DaySummary; size: 'full' | 'compact' | 'bar'; quiet: boolean; motion: Motion; playKey: string }) {
+export function DialBlock({ s, size, quiet, motion, playKey }: { s: DaySummary; size: 'scores' | 'full' | 'compact' | 'bar'; quiet: boolean; motion: Motion; playKey: string }) {
   const { c } = useTheme();
   const { width } = useWindowDimensions();
   const content = Math.min(width - L.screenMargin * 2, L.maxContent - L.screenMargin * 2);
@@ -41,6 +42,34 @@ export function DialBlock({ s, size, quiet, motion, playKey }: { s: DaySummary; 
   const perf = s.sleep ? s.sleep.perf : null;
   const loadV = s.state === 'notworn' ? null : s.load.value;
   const open = (r: string) => () => { tap('selection'); router.push(r as never); };
+
+  if (size === 'scores') {
+    const gap = S[3];
+    const side = Math.min((content - gap * 2) / 3, L.maxDial / 2.4);
+    const ready = s.readiness.reason === 'calibrating' || s.readiness.value === null ? null : s.readiness.value;
+    const items = [
+      { key: 'ready', label: t('today.readiness'), value: quiet ? F.DASH : numeralText(s, quiet) || F.DASH, note: quiet ? '' : bandLine(s), share: ready === null ? null : ready / 100, color: c[numCol], track: c[numCol], bracket: null, route: '/body/readiness' },
+      { key: 'load', label: t('today.load'), value: quiet ? F.DASH : F.load(loadV), note: s.load.target ? F.target(s.load.target) : t('load.notarget'), share: loadV === null ? null : loadV / 21, color: c.load, track: c.load, bracket: s.load.target ? { low: s.load.target.low / 21, high: s.load.target.high / 21 } : null, route: '/move/load' },
+      { key: 'sleep', label: t('today.sleep'), value: quiet ? F.DASH : perf === null ? F.DASH : `${Math.round(perf * 100)}%`, note: s.sleep ? F.durationShort(s.sleep.asleep) : '', share: perf, color: c.sleep, track: c.sleep, bracket: null, route: '/body/sleep' },
+    ];
+    return (
+      <View accessible={false} style={{ flexDirection: 'row', justifyContent: 'space-between', gap }}>
+        {items.map((it, i) => (
+          <Pressable key={it.key} accessibilityRole="button" accessibilityLabel={`${it.label} ${it.value} ${it.note}`} onPress={open(it.route)}
+            style={({ pressed }) => ({ flex: 1, alignItems: 'center', transform: [{ scale: pressed ? M.pressScale : 1 }] })}>
+            <View style={{ width: side, height: side }}>
+              <ScoreGauge side={side} share={quiet ? null : it.share} color={it.color} track={it.track} bracket={it.bracket} bracketColor={c['text.mid']} motion={motion} delay={i * M.stagger * 2} playKey={playKey} />
+              <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
+                <T role="stat" color={it.key === 'ready' ? numCol : it.key === 'load' ? 'load' : 'sleep'} lines={1} fit>{it.value}</T>
+              </View>
+            </View>
+            <T role="label" color="text.high" lines={1} center>{it.label}</T>
+            <T role="micro" color="text.mid" lines={1} center>{it.note}</T>
+          </Pressable>
+        ))}
+      </View>
+    );
+  }
 
   if (size === 'bar') {
     return (

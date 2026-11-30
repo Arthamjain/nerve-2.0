@@ -24,14 +24,14 @@ export function useWeek(date: string) {
 
 export type BlockId = 'dailythree' | 'todaysone' | 'metrics' | 'tonight' | 'workouts' | 'hrtoday' | 'sleeplast' | 'stress' | 'energy' | 'balance';
 export type TileId = 'hrv' | 'rhr' | 'steps' | 'stress' | 'momentum' | 'debt' | 'sleepscore' | 'regularity' | 'needtonight' | 'rr' | 'temp' | 'spo2' | 'load' | 'vo2' | 'energy' | 'distance' | 'kcal' | 'sleepinghr' | 'brisk';
-export interface Layout { dial: 'full' | 'compact' | 'bar'; blocks: BlockId[]; tiles: TileId[] }
+export interface Layout { dial: 'scores' | 'full' | 'compact' | 'bar'; blocks: BlockId[]; tiles: TileId[] }
 
 export const ALL_BLOCKS: BlockId[] = ['dailythree', 'todaysone', 'metrics', 'tonight', 'workouts', 'energy', 'hrtoday', 'sleeplast', 'stress', 'balance'];
 export const ALL_TILES: TileId[] = ['hrv', 'rhr', 'steps', 'stress', 'momentum', 'debt', 'sleepscore', 'regularity', 'needtonight', 'rr', 'temp', 'spo2', 'load', 'vo2', 'energy', 'distance', 'kcal', 'sleepinghr', 'brisk'];
 
 export const PRESETS: Record<'essentials' | 'athlete' | 'sleep' | 'everything', Layout> = {
-  essentials: { dial: 'compact', blocks: ['dailythree', 'todaysone', 'metrics', 'tonight', 'workouts'], tiles: ['hrv', 'rhr', 'steps', 'stress', 'momentum', 'debt'] },
-  athlete: { dial: 'compact', blocks: ['workouts', 'balance', 'hrtoday', 'metrics'], tiles: ['load', 'hrv', 'rhr', 'vo2', 'energy', 'kcal'] },
+  essentials: { dial: 'scores', blocks: ['dailythree', 'todaysone', 'metrics', 'tonight', 'workouts'], tiles: ['hrv', 'rhr', 'steps', 'stress', 'momentum', 'debt'] },
+  athlete: { dial: 'scores', blocks: ['workouts', 'balance', 'hrtoday', 'metrics'], tiles: ['load', 'hrv', 'rhr', 'vo2', 'energy', 'kcal'] },
   sleep: { dial: 'compact', blocks: ['sleeplast', 'tonight', 'metrics'], tiles: ['sleepscore', 'debt', 'regularity', 'needtonight', 'hrv', 'rr'] },
   everything: { dial: 'full', blocks: [...ALL_BLOCKS], tiles: ['hrv', 'rhr', 'steps', 'stress', 'momentum', 'debt', 'sleepscore', 'regularity', 'energy', 'load'] },
 };
@@ -41,7 +41,7 @@ export async function readLayout(db: Db): Promise<Layout> {
   if (!r.length) return PRESETS.essentials;
   try {
     const l = JSON.parse(r[0].layout) as Layout;
-    return { dial: l.dial ?? 'compact', blocks: (l.blocks ?? []).filter((b) => ALL_BLOCKS.includes(b)), tiles: (l.tiles ?? []).filter((x) => ALL_TILES.includes(x)) };
+    return { dial: l.dial ?? 'scores', blocks: (l.blocks ?? []).filter((b) => ALL_BLOCKS.includes(b)), tiles: (l.tiles ?? []).filter((x) => ALL_TILES.includes(x)) };
   } catch {
     return PRESETS.essentials;
   }
