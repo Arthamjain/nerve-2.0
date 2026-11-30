@@ -19,7 +19,6 @@ jobs:
     timeout-minutes: 120
     env:
       CMAKE_BUILD_PARALLEL_LEVEL: 2
-      NODE_ENV: production
     steps:
       - name: Free runner disk space
         run: |
@@ -51,6 +50,7 @@ jobs:
           npm run test:store
       - name: Check the Android JS bundle
         working-directory: apps/mobile
+        env: { NODE_ENV: production }
         run: npx expo export --platform android --output-dir /tmp/android-bundle
       - name: Prebuild native project
         working-directory: apps/mobile
@@ -80,6 +80,7 @@ jobs:
       - name: Build APK
         working-directory: apps/mobile/android
         env:
+          NODE_ENV: production
           CMAKE_C_COMPILER_LAUNCHER: ccache
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
           CCACHE_BASEDIR: ${{ github.workspace }}
