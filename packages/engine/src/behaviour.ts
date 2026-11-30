@@ -84,7 +84,7 @@ export function todaysOne(i: OneInput): TodaysOne {
       return { kind: 'burn', key: 'one.burn', values: { n, anchor }, reasonKey: null, reasonValues: {}, n };
     }
     case 'hours': {
-      const until = Math.min(21 * 60, i.nowMin + 60 * (t.hoursTarget - t.hours));
+      const until = Math.min(21 * 60, (Math.floor(i.nowMin / 60) + Math.max(1, t.hoursTarget - t.hours)) * 60);
       return { kind: 'hours', key: 'one.hours', values: { time: until }, reasonKey: null, reasonValues: {}, n: t.hoursTarget - t.hours };
     }
     case 'sleep': {

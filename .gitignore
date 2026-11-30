@@ -16,3 +16,5 @@ web-build/
 .secrets/
 screens-out/
 OJAS_BUILD.md
+apps/mobile/web-build/
+apps/mobile/public/*.wasm

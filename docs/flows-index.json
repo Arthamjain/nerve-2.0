@@ -1,0 +1,730 @@
+{
+ "A1": {
+  "title": "A1. Onboarding",
+  "ends": [
+   "Today on demo data",
+   "Today"
+  ]
+ },
+ "A2": {
+  "title": "A2. Connect Google",
+  "ends": [
+   "Back to the explain screen. Nothing stored",
+   "Explain: pair the Air in Google Health first. Retry button",
+   "Connected. Continue to backfill"
+  ]
+ },
+ "A3": {
+  "title": "A3. Backfill",
+  "ends": [
+   "Scores visible",
+   "Calibrating state: n of 7 nights",
+   "Sign-in expired: flow H3",
+   "Pause. Resume by itself when online"
+  ]
+ },
+ "B1": {
+  "title": "B1. Open the app",
+  "ends": [
+   "Stay locked",
+   "Idle"
+  ]
+ },
+ "B2": {
+  "title": "B2. Morning reveal",
+  "ends": [
+   "Show Today's one: flow B8"
+  ]
+ },
+ "B3": {
+  "title": "B3. See my heart rate",
+  "ends": [
+   "Say whether the band was not worn or has not synced. Offer Sync",
+   "Minute table with CSV export",
+   "Stay on Load detail"
+  ]
+ },
+ "B4": {
+  "title": "B4. Change day",
+  "ends": [
+   "Spring back to the current day",
+   "Rubber band. Stay on today",
+   "Show the day. Every card follows. Selection tick",
+   "Empty day: nothing was recorded"
+  ]
+ },
+ "B5": {
+  "title": "B5. Pull to sync",
+  "ends": [
+   "The horizon springs back",
+   "Offline mark, light tap, no spinner",
+   "Values glide. Chip updates. Tick",
+   "Chip says: checked just now",
+   "Error state with its one action"
+  ]
+ },
+ "B6": {
+  "title": "B6. Open a score and its Explain sheet",
+  "ends": [
+   "Show n of 7 nights and what unlocks",
+   "Close by drag or by tapping outside",
+   "Scroll on: trend chart with week, month, 6 months"
+  ]
+ },
+ "B7": {
+  "title": "B7. Edit sleep times",
+  "ends": [
+   "Say what is wrong. Keep the editor open",
+   "Values glide. A small edited mark appears. Google's later re-pull never overwrites the override"
+  ]
+ },
+ "B8": {
+  "title": "B8. Today's one",
+  "ends": [
+   "State skipped. No more prompts today",
+   "Card shows done",
+   "State missed. Stored. Never shown as a failure"
+  ]
+ },
+ "B9": {
+  "title": "B9. Edit Today",
+  "ends": [
+   "Leave edit mode. Today shows the new layout"
+  ]
+ },
+ "C1": {
+  "title": "C1. Goal reached",
+  "ends": [
+   "Pillars glide to their new height",
+   "Continue",
+   "Seal evaluation: flow F1"
+  ]
+ },
+ "C2": {
+  "title": "C2. Change targets",
+  "ends": [
+   "Pillar shows full. No celebration",
+   "Pillars rescale"
+  ]
+ },
+ "C3": {
+  "title": "C3. Pause a day",
+  "ends": [
+   "Pause removed. The day counts normally",
+   "Day stays paused"
+  ]
+ },
+ "C4": {
+  "title": "C4. Weekly target proposal",
+  "ends": [
+   "No card",
+   "Apply from today",
+   "Keep. Do not propose the same change for two weeks",
+   "Card expires Wednesday. Nothing changes"
+  ]
+ },
+ "D1": {
+  "title": "D1. Detected workout arrives",
+  "ends": [
+   "State: waiting for heart rate. Re-check on each sync for 72 h",
+   "Shown in Today's workouts and in Move"
+  ]
+ },
+ "D2": {
+  "title": "D2. Start a workout",
+  "ends": [
+   "Ask: discard or keep",
+   "When heart rate lands, flow D1 merges and scores it"
+  ]
+ },
+ "D3": {
+  "title": "D3. Add a past workout",
+  "ends": [
+   "Offer to open the existing one",
+   "Day's Load recomputed"
+  ]
+ },
+ "D4": {
+  "title": "D4. Strength session",
+  "ends": [
+   "Day's Load and weekly strength minutes update"
+  ]
+ },
+ "D5": {
+  "title": "D5. Share",
+  "ends": [
+   "System share sheet. Ojas keeps no copy",
+   "Explain, and offer share instead",
+   "Saved to photos"
+  ]
+ },
+ "D6": {
+  "title": "D6. Delete a workout",
+  "ends": [
+   "Nothing changes",
+   "Done. Earned seals and day marks are unaffected"
+  ]
+ },
+ "E1": {
+  "title": "E1. Bedtime plan",
+  "ends": [
+   "One notification 30 minutes before",
+   "Card only"
+  ]
+ },
+ "E2": {
+  "title": "E2. Journal check-in",
+  "ends": [
+   "Close"
+  ]
+ },
+ "E3": {
+  "title": "E3. Breathe",
+  "ends": [
+   "Back. No judgement copy"
+  ]
+ },
+ "F1": {
+  "title": "F1. Evaluate and award",
+  "ends": [
+   "End",
+   "Play now: flow F2",
+   "One notification: You earned a seal. No artwork",
+   "Wait in the queue for the next open"
+  ]
+ },
+ "F2": {
+  "title": "F2. Celebrate",
+  "ends": [
+   "The seal sits first in You, Seals"
+  ]
+ },
+ "F3": {
+  "title": "F3. View the collection",
+  "ends": [
+   "Back returns the seal to its grid cell"
+  ]
+ },
+ "G1": {
+  "title": "G1. Trend view",
+  "ends": [
+   "Show what exists. Say how many more days are needed",
+   "Explainer, and See the data"
+  ]
+ },
+ "G2": {
+  "title": "G2. Week recap and plan",
+  "ends": [
+   "Saved. Monday's target proposals follow: flow C4"
+  ]
+ },
+ "G3": {
+  "title": "G3. Vitality Age",
+  "ends": [
+   "Explain what is needed. No number",
+   "The caveat line stays visible"
+  ]
+ },
+ "H1": {
+  "title": "H1. Sync",
+  "ends": [
+   "Join it. Never run two",
+   "Mark offline. End",
+   "Sign-in expired: flow H3",
+   "Store the sync time and result"
+  ]
+ },
+ "H2": {
+  "title": "H2. Send a notification",
+  "ends": [
+   "Drop",
+   "Hold until wake time. Drop if stale by then",
+   "Send. Write notification_log"
+  ]
+ },
+ "H3": {
+  "title": "H3. Sign-in expired",
+  "ends": [
+   "Sync resumes from the stored cursors. No data is lost",
+   "The app keeps working on stored data. One notification after 24 h, then silence"
+  ]
+ },
+ "H4": {
+  "title": "H4. Stale data and band not worn",
+  "ends": [
+   "Fresh",
+   "Sync problem state",
+   "Wait",
+   "One gentle notification. Then none"
+  ]
+ },
+ "H5": {
+  "title": "H5. Data revised later",
+  "ends": [
+   "Silent",
+   "Earned seals and day marks stay as they were"
+  ]
+ },
+ "H6": {
+  "title": "H6. Export",
+  "ends": [
+   "Say how much is needed",
+   "System share sheet. The raw archive is included only if ticked"
+  ]
+ },
+ "H7": {
+  "title": "H7. Delete all data",
+  "ends": [
+   "Nothing changes",
+   "Back to onboarding"
+  ]
+ },
+ "H8": {
+  "title": "H8. Models",
+  "ends": [
+   "Say why it cannot run here",
+   "Wait for Wi-Fi",
+   "Delete the file. Say the download was damaged. Offer retry",
+   "Discard the text. Show nothing",
+   "Show it, labelled: Written on your phone by the model's name",
+   "File deleted. The Notes card disappears. Nothing else changes",
+   "The model stays installed"
+  ]
+ },
+ "H9": {
+  "title": "H9. Widget refresh",
+  "ends": [
+   "Widgets redraw from the snapshot",
+   "Widgets keep the old snapshot with its time. Never blank"
+  ]
+ },
+ "H10": {
+  "title": "H10. Remember layout and state",
+  "ends": [
+   "Reject the change. Keep the last good layout",
+   "Saved. No save button anywhere",
+   "Mark them New in the Add list. Never insert them unasked",
+   "Done"
+  ]
+ },
+ "H11": {
+  "title": "H11. Import",
+  "ends": [
+   "Say why it cannot be read. Nothing changes",
+   "Done. Today shows the restored layout",
+   "Nothing changes"
+  ]
+ },
+ "I1": {
+  "title": "I1. Morning feel",
+  "ends": [
+   "Nothing shown",
+   "Row hides at noon. Nothing stored",
+   "Row closes with a tick"
+  ]
+ },
+ "I2": {
+  "title": "I2. What was different",
+  "ends": [
+   "Section not shown",
+   "Show: Nothing in your data stands out",
+   "Open that metric's detail",
+   "Lines stay under the contributors"
+  ]
+ },
+ "I3": {
+  "title": "I3. Day note",
+  "ends": [
+   "Dot removed from charts",
+   "A dot marks the day on every chart"
+  ]
+ },
+ "I4": {
+  "title": "I4. Compare two periods",
+  "ends": [
+   "Show what exists and say how many days are missing",
+   "Table shown. No cause stated"
+  ]
+ },
+ "I5": {
+  "title": "I5. Focus period",
+  "ends": [
+   "Nothing changes",
+   "Card updates each week",
+   "No focus. Targets return to their set values"
+  ]
+ },
+ "I6": {
+  "title": "I6. Backup time",
+  "ends": [
+   "Flow B8 continues",
+   "No reminder",
+   "Reminder sent if the daily limit allows"
+  ]
+ },
+ "I7": {
+  "title": "I7. Experiment",
+  "ends": [
+   "Stored as stopped. No result shown",
+   "It runs on",
+   "Say how many more days of data are needed first",
+   "Result: Not enough days",
+   "Result card with the caveat line and Repeat to confirm"
+  ]
+ },
+ "I8": {
+  "title": "I8. Tonight lines",
+  "ends": [
+   "Lines hidden until flow E1 has a bedtime",
+   "Lines shown under the bedtime"
+  ]
+ },
+ "I9": {
+  "title": "I9. Comeback plan",
+  "ends": [
+   "No plan",
+   "Stored as declined. Targets stay as set",
+   "Plan complete. Seal evaluation: flow F1"
+  ]
+ },
+ "I10": {
+  "title": "I10. Build for a date",
+  "ends": [
+   "Say how many more days are needed",
+   "Nothing stored",
+   "Plan closes. The event day gets a day note"
+  ]
+ },
+ "I11": {
+  "title": "I11. Fitness check",
+  "ends": [
+   "Back. Nothing stored",
+   "After 72 h: keep the time, show no estimate",
+   "Done"
+  ]
+ },
+ "I12": {
+  "title": "I12. Body log entry",
+  "ends": [
+   "Ask the user to check the number. Nothing stored",
+   "Trend updates. No target, no label"
+  ]
+ },
+ "I13": {
+  "title": "I13. Symptom check",
+  "ends": [
+   "Day marked unwell"
+  ]
+ },
+ "I14": {
+  "title": "I14. Cycle-aware baselines",
+  "ends": [
+   "Off. Nothing stored",
+   "Charts unchanged until two cycles exist",
+   "Cycle data stays out of backup and export unless ticked"
+  ]
+ },
+ "I15": {
+  "title": "I15. Travel mode",
+  "ends": [
+   "Nothing to do",
+   "Travel mode off",
+   "Travel mode stays on"
+  ]
+ },
+ "I16": {
+  "title": "I16. Air and heat",
+  "ends": [
+   "Off. No request is ever made",
+   "Keep the last reading with its time. Hide it after 6 h",
+   "Card shows the value and its category"
+  ]
+ },
+ "I17": {
+  "title": "I17. Doctor report",
+  "ends": [
+   "Say the report would be mostly empty. Offer a shorter period",
+   "System share sheet. Ojas keeps no copy",
+   "Report discarded"
+  ]
+ },
+ "I18": {
+  "title": "I18. Drive backup and restore",
+  "ends": [
+   "Off. Nothing uploaded",
+   "Backed up",
+   "Say none was found",
+   "Say the passphrase is wrong. Nothing changes",
+   "Done"
+  ]
+ },
+ "I19": {
+  "title": "I19. Month recap",
+  "ends": [
+   "Card already shown or dismissed",
+   "No recap this month",
+   "Card stays until day 3",
+   "Card removed. The recap stays in You"
+  ]
+ },
+ "I20": {
+  "title": "I20. Read aloud",
+  "ends": [
+   "Stop",
+   "Say that the phone has no voice for this language",
+   "Ends. Never starts by itself"
+  ]
+ },
+ "I21": {
+  "title": "I21. Rest timer and progression",
+  "ends": [
+   "Wait for the next set",
+   "Next session shows a hint: try 2.5 kg more",
+   "No hint"
+  ]
+ },
+ "I22": {
+  "title": "I22. Nap",
+  "ends": [
+   "Treat as part of the main sleep: annex joining rule",
+   "Say what is wrong. Nothing stored",
+   "Nap shows as a short block on the night strip"
+  ]
+ },
+ "I23": {
+  "title": "I23. Big day",
+  "ends": [
+   "Nothing changes yet. The date shows on the calendar",
+   "Lead-in continues",
+   "The week recap names the day"
+  ]
+ },
+ "J1": {
+  "title": "J1. Edit a workout",
+  "ends": [
+   "Saved",
+   "Values glide. Earned seals stay"
+  ]
+ },
+ "J2": {
+  "title": "J2. Choose tracked behaviours",
+  "ends": [
+   "Tomorrow's check-in uses the new list. Past answers are kept"
+  ]
+ },
+ "J3": {
+  "title": "J3. Quiet mode",
+  "ends": [
+   "Nothing changes. Not offered again for 14 days",
+   "Quiet mode stays on",
+   "Numbers return, with no recap of what was missed"
+  ]
+ },
+ "J4": {
+  "title": "J4. Change a setting",
+  "ends": [
+   "Every screen redraws from stored values in the new format",
+   "Colours cross-fade in 320 ms",
+   "Ask once. If refused, show how to allow it in system settings",
+   "Applies from the next event",
+   "Switch returns to its old state",
+   "Lock applies from the next launch",
+   "Today's one and social jet lag use them from tomorrow"
+  ]
+ },
+ "J5": {
+  "title": "J5. Edit profile",
+  "ends": [
+   "A line on Load detail says the values were recalculated",
+   "Applies from today",
+   "Saved"
+  ]
+ },
+ "J6": {
+  "title": "J6. Vitals notice",
+  "ends": [
+   "No notice",
+   "One notification at most, once per episode",
+   "Held back. Listed in Vitals as likely explained, with the reason",
+   "Notice stays",
+   "Notice clears quietly"
+  ]
+ },
+ "J7": {
+  "title": "J7. Monthly challenge",
+  "ends": [
+   "No challenge this month",
+   "Counts on",
+   "Seal evaluation: flow F1",
+   "Stored as not met. Never shown as a failure"
+  ]
+ },
+ "J8": {
+  "title": "J8. Data health and charge window",
+  "ends": [
+   "Data health screen shows coverage, last sync and the charge window"
+  ]
+ },
+ "J9": {
+  "title": "J9. Count a Zone minute",
+  "ends": [
+   "Counts for Zone",
+   "Does not count",
+   "Counts. The pillar says: counted by pace"
+  ]
+ },
+ "K1": {
+  "title": "K1. Log a food",
+  "ends": [
+   "Flow K4 turns it on first",
+   "The Food card shows the entry. Undo for 6 seconds"
+  ]
+ },
+ "K2": {
+  "title": "K2. Scan a barcode",
+  "ends": [
+   "Explain once, with a button to settings. Search stays usable",
+   "Open the amount step of flow K1 with the stored food",
+   "Say it cannot be looked up now. Offer My food with the barcode kept",
+   "Open the amount step of flow K1",
+   "Say it was not found. Offer My food with the barcode kept"
+  ]
+ },
+ "K3": {
+  "title": "K3. Set nutrition goals",
+  "ends": [
+   "Refuse. Say the lowest value allowed. Nothing is saved",
+   "Today keeps its goals. The new ones show from tomorrow"
+  ]
+ },
+ "K4": {
+  "title": "K4. Turn the food log on or off",
+  "ends": [
+   "Off. Turning it on again brings everything back",
+   "Stays off. Nothing is asked again unless the user returns",
+   "On. Goals are set to their defaults by flow K3"
+  ]
+ },
+ "K5": {
+  "title": "K5. Energy through the day",
+  "ends": [
+   "No value. The card says no sleep was recorded",
+   "The tile and card are hidden",
+   "Show the last point with its time and the word estimate"
+  ]
+ },
+ "K6": {
+  "title": "K6. Open the timeline",
+  "ends": [
+   "Empty state: nothing recorded for this day yet",
+   "Open that item's own screen",
+   "Stay on the list. Swipe changes the day as on Today"
+  ]
+ },
+ "K7": {
+  "title": "K7. Build or edit a routine",
+  "ends": [
+   "Flow K11 builds the steps and saves them as this routine",
+   "Discard after one confirmation. Nothing changes",
+   "Routine saved. It can be started, planned or copied"
+  ]
+ },
+ "K8": {
+  "title": "K8. Run a strength session",
+  "ends": [
+   "Session saved. Muscle board and the day's Load update"
+  ]
+ },
+ "K9": {
+  "title": "K9. Plan a session and link it",
+  "ends": [
+   "Link it to the earliest unlinked plan of that kind. The mark fills",
+   "The plan stays as planned. The week recap counts it"
+  ]
+ },
+ "K10": {
+  "title": "K10. Build a plan by rules",
+  "ends": [
+   "Nothing is saved",
+   "Routines saved"
+  ]
+ },
+ "K11": {
+  "title": "K11. Structured workout",
+  "ends": [
+   "Flow D2 continues from Finish: save, effort, wait for heart rate"
+  ]
+ },
+ "K12": {
+  "title": "K12. Race a past route",
+  "ends": [
+   "Say none exists yet. Offer an open workout",
+   "Save both times on the workout. Flow D2 continues from Finish"
+  ]
+ },
+ "K13": {
+  "title": "K13. Connect a heart rate strap",
+  "ends": [
+   "Explain once, with a button to settings",
+   "Say none was found. Offer to scan again",
+   "Say it did not connect. Offer to try again",
+   "Workouts and strength sessions show live heart rate when it is in range"
+  ]
+ },
+ "K14": {
+  "title": "K14. Change zone settings",
+  "ends": [
+   "Mark the field. Nothing is saved",
+   "Zone charts and time in zone redraw. Load, the Zone goal and every score stay as they were"
+  ]
+ },
+ "K15": {
+  "title": "K15. Add a lab value",
+  "ends": [
+   "Mark the field. Nothing is saved",
+   "Show the value on its chart with no band",
+   "Show it against the band: inside or outside your report's range"
+  ]
+ },
+ "K16": {
+  "title": "K16. Glucose readings",
+  "ends": [
+   "Explain once. Typed readings still work",
+   "Drop it. A typed value marks the field",
+   "Draw the day's line with food marks, lowest, highest and mean. Fixed doctor line"
+  ]
+ },
+ "K17": {
+  "title": "K17. Pregnancy mode",
+  "ends": [
+   "Hidden features return. Baselines carried on throughout",
+   "Nothing changes",
+   "Targets, Vitality Age, checks, experiments and plans are hidden. Body screens carry the fixed line"
+  ]
+ },
+ "K18": {
+  "title": "K18. Wake alarm hand-off",
+  "ends": [
+   "The button is not shown",
+   "The phone owns the alarm. Ojas stores nothing",
+   "No alarm is set. The card is unchanged"
+  ]
+ },
+ "K19": {
+  "title": "K19. Day review",
+  "ends": [
+   "Nothing is shown",
+   "The card is hidden",
+   "Show the check-in button. Flow E2",
+   "Show a tick. Nothing else to do"
+  ]
+ },
+ "K20": {
+  "title": "K20. Share a technical report",
+  "ends": [
+   "Stop. Do not share. Log the fault",
+   "Delete the temporary file",
+   "Delete the temporary file. Nothing left the phone"
+  ]
+ }
+}
