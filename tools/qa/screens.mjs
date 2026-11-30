@@ -12,10 +12,10 @@ page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text().slice(0, 300)}`); });
 const shot = async (name) => { await page.waitForTimeout(900); await page.screenshot({ path: `${out}/${name}.png` }); console.log('shot', name); };
 const tapLabel = async (label, exact = false) => {
-  const loc = page.locator(`[aria-label${exact ? '' : '^'}="${label}"]`).first();
+  const loc = page.locator(`[aria-label${exact ? '' : '^'}="${label}"]:visible`).last();
   await loc.click({ timeout: 8000 });
 };
-const back = async () => { await page.locator('[aria-label="Back"]').first().click(); await page.waitForTimeout(500); };
+const back = async () => { await page.locator('[aria-label="Back"]:visible').last().click(); await page.waitForTimeout(500); };
 const full = async (name) => { await page.waitForTimeout(900); await page.screenshot({ path: `${out}/${name}-full.png`, fullPage: true }); };
 const scrollShots = async (name, n = 3) => {
   for (let i = 0; i < n; i++) {

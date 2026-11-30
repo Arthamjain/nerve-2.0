@@ -453,7 +453,7 @@
     "settings": "Settings",
     "experiments": "Experiments",
     "week": "This week",
-    "week.line": "{n} of 7 days with a goal met",
+    "week.line": "{n} of {m} days so far with a goal met",
     "momentum": "Momentum {x}, {word}"
   },
   "seal": {
@@ -542,7 +542,7 @@
   "settings": {
     "title": "Settings",
     "profile": "Profile",
-    "birth": "Birth date",
+    "birth": "Birth year",
     "sex": "Sex",
     "sex.male": "Male",
     "sex.female": "Female",

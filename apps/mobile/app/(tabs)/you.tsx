@@ -20,7 +20,7 @@ export default function You() {
     <Screen header={<View style={{ height: L.todayHeader + S[2], justifyContent: 'center', paddingHorizontal: L.screenMargin }}><T role="title">{t('you.title')}</T></View>}>
       <Card style={{ gap: S[2] }}>
         <T role="label" color="text.mid">{t('you.week')}</T>
-        <T role="heading">{t('you.week.line', { n: met })}</T>
+        <T role="heading">{t('you.week.line', { n: met, m: weekday(today) + 1 })}</T>
         <View style={{ flexDirection: 'row', gap: S[2], alignItems: 'flex-end', minHeight: 30 }}>
           {Array.from({ length: 7 }, (_, i) => {
             const d = (days ?? []).find((x) => x.date === addDays(start, i));
