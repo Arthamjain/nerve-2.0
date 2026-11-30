@@ -5,6 +5,7 @@ import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
+import * as Notifications from 'expo-notifications';
 import { useFonts } from 'expo-font';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -19,6 +20,7 @@ import { t } from '../src/i18n';
 import { layout as L } from '@nerve/tokens';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+Notifications.setNotificationHandler({ handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }) });
 
 /** A screen that throws shows one calm message and a way back (ERR-14). */
 export function ErrorBoundary({ retry }: ErrorBoundaryProps) {

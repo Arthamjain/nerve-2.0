@@ -2,10 +2,11 @@
 // seals are evaluated, and one version bump tells every screen to read again.
 import { bmr, civilDate, type DaySummary } from '@nerve/engine';
 import { demoBatches, demoNow, demoProfile, type RawBatch } from '@nerve/sources';
-import { firstDataDate, getProfile, ingest, setSetting, type Db } from '@nerve/store';
+import { daySummary, firstDataDate, getProfile, ingest, setSetting, type Db } from '@nerve/store';
 import { getDb, nowOffset, recomputeFrom, saveUi, todayStr } from '../data/app';
 import { useUi } from '../state/ui';
 import * as hc from './hc';
+import { afterSync } from '../notify';
 
 let running: Promise<void> | null = null;
 
@@ -34,6 +35,7 @@ export function syncNow(background = false): Promise<void> {
       touched.add(todayStr());
       await recomputeFrom(minDate(touched), { silent: false });
       await saveUi('lastSync', Date.now());
+      await afterSync(db, await daySummary(db, todayStr()), nowOffset());
       useUi.getState().set({ sync: 'idle' });
     } catch (e) {
       console.warn('sync failed', e);
