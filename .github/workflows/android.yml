@@ -1,0 +1,114 @@
+name: android
+# Builds the release APK on GitHub (never on the Mac) and attaches it to a GitHub release, so the
+# phone can download it directly. Run it from Actions > android > Run workflow, or push a v* tag.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: release tag to attach the APK to
+        default: v2.0.0
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 2
+      NODE_ENV: production
+    steps:
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/powershell \
+            /usr/local/share/chromium /opt/hostedtoolcache/* /usr/local/julia* /opt/az /opt/microsoft /opt/google \
+            /usr/share/miniconda /usr/local/aws-cli /usr/local/aws-sam-cli /usr/share/az_* /opt/pipx /usr/local/share/vcpkg
+          sudo docker image prune --all --force || true
+          # native C++ (Skia, Reanimated, SQLCipher) needs more memory than the runner has: add swap
+          sudo swapoff -a || true
+          sudo rm -f /swapfile /mnt/swapfile || true
+          sudo fallocate -l 10G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2
+          free -h && df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: ccache
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: arm64
+          max-size: 2500M
+      - name: Install
+        run: bash tools/ci/npm-install.sh
+      - name: Engine and store tests (fail fast before the long native build)
+        run: |
+          npm run test:engine
+          npm run test:store
+      - name: Check the Android JS bundle
+        working-directory: apps/mobile
+        run: npx expo export --platform android --output-dir /tmp/android-bundle
+      - name: Prebuild native project
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install --clean
+      - name: Signing key
+        working-directory: apps/mobile
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > android/app/nerve-upload.p12
+            echo "NERVE_KEYSTORE_PASSWORD=$KS_PASS" >> $GITHUB_ENV
+            echo "NERVE_KEY_ALIAS=$KS_ALIAS" >> $GITHUB_ENV
+            echo "Using the Nerve 2.0 signing key"
+          else
+            # no secret: a throwaway key so the APK still installs for testing (updates will need a reinstall)
+            P=$(openssl rand -hex 12)
+            openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=Nerve CI" -keyout k.pem -out c.pem 2>/dev/null
+            openssl pkcs12 -export -inkey k.pem -in c.pem -name ci -out android/app/nerve-upload.p12 -passout pass:$P
+            echo "NERVE_KEYSTORE_PASSWORD=$P" >> $GITHUB_ENV
+            echo "NERVE_KEY_ALIAS=ci" >> $GITHUB_ENV
+            echo "::warning::ANDROID_KEYSTORE_B64 secret missing: signed with a throwaway key"
+          fi
+          python3 ../../tools/ci/sign-gradle.py
+      - name: Build APK
+        working-directory: apps/mobile/android
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_NOHASHDIR: 'true'
+          CCACHE_COMPILERCHECK: content
+          CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+        run: |
+          # cap parallel native compiles: the free runner has 16 GB RAM
+          cat >> gradle.properties <<'PROPS'
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g
+          org.gradle.workers.max=2
+          org.gradle.parallel=false
+          reactNativeArchitectures=arm64-v8a
+          PROPS
+          ./gradlew :app:assembleRelease --no-daemon
+          ls -la app/build/outputs/apk/release
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/Nerve-2.0.apk"
+          ccache -s || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nerve-2-android
+          path: Nerve-2.0.apk
+      - name: Attach the APK to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if ! gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "${{ github.repository }}" --title "Nerve 2.0 ($TAG)" --prerelease \
+              --notes "Nerve 2.0 for Android. On the phone: tap Nerve-2.0.apk below to download, then open it to install. Built from ${GITHUB_SHA::7}."
+          fi
+          gh release upload "$TAG" Nerve-2.0.apk --clobber -R "${{ github.repository }}"
