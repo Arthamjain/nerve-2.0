@@ -1,0 +1,26 @@
+{
+  "name": "nerve-2",
+  "private": true,
+  "version": "2.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p packages/engine --noEmit && tsc -p apps/mobile --noEmit",
+    "test:engine": "vitest run --root packages/engine",
+    "test:app": "vitest run --root apps/mobile",
+    "test:store": "vitest run --root packages/store",
+    "flows": "node scripts/check-flows.mjs",
+    "shaders": "node scripts/build-shaders.mjs",
+    "check": "npm run shaders && npm run typecheck && node scripts/check-clean.mjs && node scripts/lint-tokens.mjs && node scripts/lint-strings.mjs && node scripts/check-contrast.mjs && node scripts/check-vectors.mjs && node scripts/check-flows.mjs && npm run test:engine && npm run test:store && npm run test:app",
+    "android": "npm --workspace apps/mobile run android",
+    "web": "npm --workspace apps/mobile run web"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "mermaid": "^11.12.0",
+    "typescript": "~6.0.3",
+    "vitest": "^3.2.4"
+  }
+}

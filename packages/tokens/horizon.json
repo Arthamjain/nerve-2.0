@@ -1,0 +1,349 @@
+{
+ "version": "2.0.0",
+ "color": {
+  "dark": {
+   "ground": "#000000",
+   "surface.1": "#121217",
+   "surface.2": "#1E1E27",
+   "line": "#2B2B38",
+   "text.high": "#F5F5FA",
+   "text.mid": "#B5B5C7",
+   "text.low": "#8A8AA0",
+   "load": "#F6A821",
+   "sleep": "#A7A1FF",
+   "ready.high": "#52DB9C",
+   "ready.steady": "#F5F5FA",
+   "ready.low": "#E75E70",
+   "burn": "#F1DDA5",
+   "zone": "#F1DDA5",
+   "hours": "#F1DDA5"
+  },
+  "light": {
+   "ground": "#EEF0F7",
+   "surface.1": "#FFFFFF",
+   "surface.2": "#E3E6F0",
+   "line": "#CDD1E0",
+   "text.high": "#14132B",
+   "text.mid": "#4A4868",
+   "text.low": "#66648A",
+   "load": "#A86300",
+   "sleep": "#5B50D6",
+   "ready.high": "#048E5C",
+   "ready.steady": "#14132B",
+   "ready.low": "#900D30",
+   "burn": "#694E00",
+   "zone": "#694E00",
+   "hours": "#694E00"
+  }
+ },
+ "alpha": {
+  "scrim": 0.4,
+  "disabled": 0.4,
+  "chartAbove": 0.24,
+  "chartBelow": 0.24,
+  "rangeBand": 0.12,
+  "barBelow": 0.75,
+  "skyWash": 0.14,
+  "zoneBand": [
+   0.05,
+   0.08,
+   0.11,
+   0.14,
+   0.17
+  ],
+  "overfill": 0.6,
+  "stageAwake": 0.6,
+  "stageLight": 0.45,
+  "stageRem": 0.7,
+  "stageDeep": 1.0,
+  "skeletonMin": 0.4,
+  "skeletonMax": 0.7,
+  "trackTint": 0.16,
+  "glow": 0.35,
+  "zoneRamp": [
+   0.28,
+   0.44,
+   0.62,
+   0.8,
+   1.0
+  ]
+ },
+ "space": [
+  4,
+  8,
+  12,
+  16,
+  20,
+  24,
+  32,
+  48
+ ],
+ "layout": {
+  "screenMargin": 20,
+  "blockGap": 12,
+  "sectionGapAbove": 24,
+  "sectionGapBelow": 8,
+  "cardPadding": 16,
+  "gridGap": 12,
+  "maxContent": 560,
+  "maxDial": 420,
+  "todayHeader": 48,
+  "detailHeader": 56,
+  "tabBar": 64,
+  "horizonBar": 56,
+  "touchMin": 48,
+  "listRowMin": 56,
+  "scrollBottomExtra": 24
+ },
+ "radius": {
+  "card": 20,
+  "control": 12,
+  "chip": 14,
+  "sheet": 24,
+  "daySelected": 14,
+  "bar": 2,
+  "full": 999
+ },
+ "stroke": {
+  "hairline": 1,
+  "dayArc": 14,
+  "nightArc": 10,
+  "bracket": 4,
+  "sparkline": 1.8,
+  "chartLine": 1.6,
+  "baseline": 1.2,
+  "icon": 1.75,
+  "focusRing": 2,
+  "sealLocked": 1.5
+ },
+ "size": {
+  "control": 48,
+  "chip": 28,
+  "freshnessChip": 24,
+  "addButton": 48,
+  "icon": 24,
+  "tabIcon": 24,
+  "sun": 18,
+  "moon": 12,
+  "pillarW": 28,
+  "pillarH": 96,
+  "pillarSlimW": 14,
+  "pillarSlimH": 46,
+  "pillarStripW": 5,
+  "pillarStripH": 14,
+  "pillarCellW": 6,
+  "pillarCellH": 20,
+  "tileH": 84,
+  "dailyThreeH": 150,
+  "dailyThreeSlimH": 70,
+  "todaysOneH": 78,
+  "tonightH": 78,
+  "contributorRow": 52,
+  "baselineChartH": 140,
+  "nightStripH": 110,
+  "hrChartH": 200,
+  "dayCellH": 62,
+  "calendarCellH": 56,
+  "sealGrid": 72,
+  "sealDetail": 240,
+  "breatheDisc": 120,
+  "restRing": 64,
+  "switchW": 48,
+  "switchH": 28,
+  "switchKnob": 22,
+  "segmented": 36,
+  "undoBar": 48,
+  "banner": 44,
+  "grabberW": 36,
+  "grabberH": 4
+ },
+ "dial": {
+  "horizonY": 0.56,
+  "dayRadius": 0.42,
+  "nightRadius": 0.3,
+  "dayEndsAbove": 11,
+  "nightEndsBelow": 9,
+  "bracketOffset": 13,
+  "horizonOverhang": 8,
+  "numeralBaselineAbove": 2,
+  "bandLineBelow": 34,
+  "sunRing": 3,
+  "moonRing": 2.5,
+  "compactScale": 0.5,
+  "compactRowPitch": 52
+ },
+ "font": {
+  "display": "Khand-SemiBold",
+  "text": "Hind-Regular",
+  "textMedium": "Hind-Medium",
+  "textSemiBold": "Hind-SemiBold",
+  "digitSlotDisplay": 0.47,
+  "digitSlotText": 0.56,
+  "unitScale": 0.6,
+  "unitGap": 4
+ },
+ "type": {
+  "hero": {
+   "font": "display",
+   "size": 120,
+   "line": 108
+  },
+  "score": {
+   "font": "display",
+   "size": 96,
+   "line": 88
+  },
+  "display": {
+   "font": "display",
+   "size": 36,
+   "line": 38
+  },
+  "stat": {
+   "font": "display",
+   "size": 28,
+   "line": 30
+  },
+  "statSmall": {
+   "font": "display",
+   "size": 24,
+   "line": 26
+  },
+  "title": {
+   "font": "display",
+   "size": 28,
+   "line": 32
+  },
+  "heading": {
+   "font": "textSemiBold",
+   "size": 18,
+   "line": 24
+  },
+  "body": {
+   "font": "text",
+   "size": 16,
+   "line": 24
+  },
+  "bodyStrong": {
+   "font": "textMedium",
+   "size": 16,
+   "line": 24
+  },
+  "label": {
+   "font": "textMedium",
+   "size": 13,
+   "line": 18
+  },
+  "micro": {
+   "font": "textMedium",
+   "size": 11,
+   "line": 14
+  }
+ },
+ "motion": {
+  "dur": {
+   "instant": 90,
+   "quick": 180,
+   "base": 320,
+   "slow": 640,
+   "reduced": 150
+  },
+  "ease": {
+   "rise": [
+    0.16,
+    1,
+    0.3,
+    1
+   ],
+   "set": [
+    0.7,
+    0,
+    0.84,
+    0
+   ],
+   "glide": [
+    0.65,
+    0,
+    0.35,
+    1
+   ]
+  },
+  "spring": {
+   "settle": {
+    "mass": 1,
+    "stiffness": 180,
+    "damping": 22
+   },
+   "pop": {
+    "mass": 1,
+    "stiffness": 260,
+    "damping": 14
+   }
+  },
+  "stagger": 60,
+  "staggerMax": 5,
+  "pressScale": 0.97,
+  "liftScale": 1.02
+ },
+ "gesture": {
+  "tapSlop": 10,
+  "longPressMs": 450,
+  "dragStartMs": 250,
+  "swipeDayDistance": 0.25,
+  "swipeDayVelocity": 500,
+  "pullTrigger": 64,
+  "pullMax": 96,
+  "pullSagMax": 48,
+  "sheetDismissDistance": 0.25,
+  "sheetDismissVelocity": 800,
+  "sheetSnaps": [
+   0.5,
+   0.9
+  ],
+  "backEdgeWidth": 24,
+  "scrubHoldMs": 120,
+  "sealTiltMax": 6,
+  "sealFlipVelocity": 600,
+  "rubberBand": 0.55,
+  "reorderAutoScrollEdge": 64,
+  "undoMs": 6000
+ },
+ "haptic": {
+  "selection": "selectionAsync",
+  "light": "impactAsync(Light)",
+  "medium": "impactAsync(Medium)",
+  "heavy": "impactAsync(Heavy)",
+  "success": "notificationAsync(Success)",
+  "warning": "notificationAsync(Warning)",
+  "minGapMs": 50
+ },
+ "light": {
+  "key": [
+   -0.45,
+   -0.6,
+   0.66
+  ],
+  "rim": [
+   0.6,
+   0.5,
+   0.3
+  ],
+  "arcRest": [
+   -0.55,
+   -0.8
+  ],
+  "arcGleam": 0.18,
+  "arcTravel": 0.25,
+  "sealTiltView": 0.105,
+  "glowBlur": 12,
+  "sunGlowRadius": 17,
+  "moonGlowRadius": 12,
+  "pillarEdge": 0.88
+ },
+ "shader": {
+  "skywash": "shaders/skywash.sksl",
+  "arc": "shaders/arc.sksl",
+  "seal": "shaders/seal.sksl",
+  "sealPoints": 28,
+  "motifBlur": 0.015
+ }
+}

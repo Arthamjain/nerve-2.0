@@ -1,0 +1,83 @@
+// Seal. A struck medallion: scalloped rim, raised ring, recessed field, relief motif, one key light and one rim light.
+// Draw with <Fill> on a square canvas. Output is premultiplied, transparent outside the seal.
+uniform float2 size;       // px. Canvas size (square)
+uniform float2 tilt;       // radians. x turns about the vertical axis, y about the horizontal axis. Limit 0.105 (6 degrees) when viewing
+uniform float3 tint;       // metal colour, sRGB 0..1
+uniform float  ink;        // 0..1. 0 = blank disc, 1 = fully struck. The celebration animates it
+uniform float  points;     // scallops on the rim. 28
+uniform shader motif;      // relief mask. Alpha 0..1, drawn on the same square, blurred by 1.5% of the side
+
+float hash(float2 p) {
+  float3 q = fract(float3(p.xyx) * 0.1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+float noise(float2 p) {
+  float2 i = floor(p); float2 f = fract(p);
+  float2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), u.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), u.x), u.y);
+}
+float edgeR(float2 q) {                       // scalloped outer radius on the unit disc
+  float a = atan(q.y, q.x);
+  return 0.965 - 0.030 * (0.5 - 0.5 * cos(a * points));
+}
+float relief(float2 q) {                      // motif height at a unit-disc point
+  float2 px = (q * 0.5 + 0.5) * size;
+  return motif.eval(px).a;
+}
+float height(float2 q) {
+  float r = length(q);
+  float e = edgeR(q);
+  float bevel = smoothstep(e, e - 0.045, r);                                  // outer bevel up to the rim
+  float ring  = smoothstep(0.80, 0.83, r) * smoothstep(e, e - 0.05, r);       // raised ring
+  float field = 1.0 - smoothstep(0.76, 0.80, r);                              // recessed field inside the ring
+  float h = 0.62 * bevel + 0.38 * ring;
+  h += 0.35 * relief(q) * field;                                              // motif stands 0.35 above the field
+  h += 0.012 * (noise(q * 90.0) - 0.5) * field * (1.0 - relief(q));           // struck-metal grain on the field only
+  return h;
+}
+
+half4 main(float2 xy) {
+  float2 c = size * 0.5;
+  float2 p = (xy - c) / (size.x * 0.5);                       // screen point on the unit square
+  float2 cs = float2(cos(tilt.x), cos(tilt.y));
+  float2 q = p / cs;                                          // the same point on the tilted face
+  float e = edgeR(q);
+  float r = length(q);
+  float aa = 2.0 / size.x;
+  float face = smoothstep(e + aa, e - aa, r);
+
+  // the wall of the disc, seen on the side that tilts away. Thickness is 6% of the diameter
+  float2 off = float2(sin(tilt.x), sin(tilt.y)) * 0.12;
+  float2 qw = (p - off) / cs;
+  float wall = smoothstep(edgeR(qw) + aa, edgeR(qw) - aa, length(qw)) * (1.0 - face);
+
+  float eps = 1.5 / size.x;
+  float hx = height(q + float2(eps, 0.0)) - height(q - float2(eps, 0.0));
+  float hy = height(q + float2(0.0, eps)) - height(q - float2(0.0, eps));
+  float3 n = normalize(float3(-hx, -hy, 2.0 * eps * 9.0));
+  float cx = cos(tilt.x); float sx = sin(tilt.x); float cy = cos(tilt.y); float sy = sin(tilt.y);
+  n = float3(n.x * cx + n.z * sx, n.y, -n.x * sx + n.z * cx);     // turn about the vertical axis
+  n = float3(n.x, n.y * cy + n.z * sy, -n.y * sy + n.z * cy);     // turn about the horizontal axis
+  n = normalize(n);
+
+  float3 L = normalize(float3(-0.45, -0.60, 0.66));               // key light, up and to the left
+  float3 V = float3(0.0, 0.0, 1.0);
+  float3 H = normalize(L + V);
+  float polished = relief(q);                                      // the motif is polished, the field is matte
+  float diff = max(dot(n, L), 0.0);
+  float spec = pow(max(dot(n, H), 0.0), mix(14.0, 70.0, polished)) * mix(0.22, 0.75, polished);
+  float rim  = pow(1.0 - max(n.z, 0.0), 2.5) * 0.22 * max(dot(n, normalize(float3(0.6, 0.5, 0.3))), 0.0);
+  float3 lit = tint * (0.20 + 0.80 * diff) + float3(1.0) * spec + tint * rim;
+
+  // ink: the strike spreads from the centre through a noise threshold
+  float th = noise(q * 7.0) * 0.35 + r * 0.65;
+  float struck = smoothstep(ink * 1.25 - 0.12, ink * 1.25, th);
+  float3 blank = tint * 0.16;
+  float3 faceCol = mix(lit, blank, struck);
+
+  float3 wallCol = tint * (0.07 + 0.05 * noise(float2(atan(qw.y, qw.x) * 60.0, 0.0)));
+  float3 col = faceCol * face + wallCol * wall;
+  float a = clamp(face + wall, 0.0, 1.0);
+  return half4(half3(clamp(col, 0.0, 1.0)), half(a));
+}

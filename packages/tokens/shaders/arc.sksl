@@ -1,0 +1,26 @@
+// Arc light. Shades a stroked half-circle arc as a lit tube.
+// Set as the shader of the paint that strokes the day arc or the night arc.
+uniform float2 center;     // px. Centre of the arc's circle
+uniform float  radius;     // px. Radius of the arc's centre line
+uniform float  width;      // px. Stroke width
+uniform float3 color;      // arc colour, sRGB 0..1
+uniform float  up;         // 1 for the day arc (above the line), -1 for the night arc
+uniform float  lit;        // 0..1. Share of the half circle that is lit, from the left end
+uniform float2 light;      // px. Where the gleam sits. Rest: centre + (-0.55, -0.80 * up) * radius. Moves with tilt
+uniform float  gleam;      // 0.18. Reduced motion keeps the light at its rest position
+
+half4 main(float2 xy) {
+  float2 p = xy - center;
+  float r = length(p);
+  float t = clamp((r - radius) / (width * 0.5), -1.0, 1.0);   // -1 inner edge, +1 outer edge
+  float tube = sqrt(max(0.0, 1.0 - t * t));                    // round profile
+  float facing = 0.5 + 0.5 * t;                                // outer edge faces the light
+  float shade = 0.74 + 0.18 * tube + 0.08 * facing;            // 0.74 .. 1.0
+  float ang = atan(-p.y * up, -p.x);                           // 0 at the left end, pi at the right end
+  float along = clamp(ang / 3.14159265, 0.0, 1.0);
+  float lead = mix(0.80, 1.0, clamp(along / max(lit, 0.001), 0.0, 1.0));   // brightens toward the tip
+  float g = gleam * exp(-2.5 * dot(xy - light, xy - light) / (radius * radius * 0.16));
+  float3 c = color * shade * lead;
+  c = c + (float3(1.0) - c) * g;
+  return half4(half3(clamp(c, 0.0, 1.0)), 1.0);
+}

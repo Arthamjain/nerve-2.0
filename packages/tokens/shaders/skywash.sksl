@@ -1,0 +1,22 @@
+// Sky wash. The glow above the horizon in the Readiness band colour.
+// Draw with <Fill> over the dial canvas, blend mode srcOver. Output is premultiplied.
+uniform float2 center;     // px. The dial centre on the horizon line
+uniform float  radius;     // px. The day arc radius (0.42 x dial side)
+uniform float  horizonY;   // px. Nothing is drawn below this line
+uniform float3 color;      // band colour, sRGB 0..1
+uniform float  strength;   // 0.14 at rest. The reveal animates it from 0
+
+float hash(float2 p) {
+  float3 q = fract(float3(p.xyx) * 0.1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
+
+half4 main(float2 xy) {
+  float d = distance(xy, center) / radius;
+  float a = strength * pow(clamp(1.0 - d, 0.0, 1.0), 1.6);
+  a *= clamp(horizonY - xy.y, 0.0, 1.0);                 // one-pixel soft edge at the line
+  float n = (hash(xy) - 0.5) / 255.0;                    // half a level of dither. Stops banding on OLED black
+  float3 c = clamp(color * a + n * step(0.001, a), 0.0, 1.0);
+  return half4(half3(c), half(a));
+}
